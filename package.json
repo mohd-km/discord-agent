@@ -1,0 +1,25 @@
+{
+  "name": "discord-agent",
+  "version": "1.0.0",
+  "description": "Zero-dependency Node.js Discord Agent Desk: declarative multi-channel department provisioning, webhook personas with pure-Node PNG avatars, raw Gateway WebSocket client, burst coalescing, and pluggable coding CLI/LLM runners.",
+  "license": "MIT",
+  "main": "src/daemon.cjs",
+  "scripts": {
+    "start": "node src/daemon.cjs",
+    "sync": "node src/daemon.cjs --sync-once",
+    "selftest": "node src/daemon.cjs --selftest",
+    "setup": "node setup.cjs",
+    "test": "node --test test/selftest.cjs"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "keywords": [
+    "discord",
+    "ai-agent",
+    "multi-channel",
+    "webhook-personas",
+    "zero-dependency",
+    "nodejs"
+  ]
+}

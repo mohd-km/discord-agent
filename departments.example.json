@@ -1,0 +1,57 @@
+{
+  "version": "1.0",
+  "categoryName": "DEPARTMENTS",
+  "commandRoom": {
+    "name": "general",
+    "topic": "Command Room: auto-routes incoming requests to the matching department or fans out across #mentions.",
+    "charter": "Command Room (#general)\nSend any request here for automatic department routing, or tag multiple channels (e.g. #research #build) to run parallel fan-out with a unified synthesis.",
+    "persona": { "name": "Desk Coordinator", "color": "#111111", "icon": "general" }
+  },
+  "departments": [
+    {
+      "key": "research",
+      "name": "research",
+      "topic": "Deep technical reading, literature synthesis, and cited report briefs. Bridges to Research App.",
+      "charter": "Research Department (#research)\nDedicated context for deep research, cited briefs, and follow-up analysis. Bridges directly to the private Research App.",
+      "keywords": ["research", "paper", "study", "report", "market", "benchmark", "analysis", "brief"],
+      "appBridge": { "name": "Research App", "url": "https://desk.mohammed-km.in/" },
+      "persona": { "name": "Research Desk", "color": "#1d4ed8", "icon": "research" }
+    },
+    {
+      "key": "build",
+      "name": "build",
+      "topic": "Software engineering, UI design, testing, and deployments. Bridges to Build App.",
+      "charter": "Build Department (#build)\nDedicated context for architecture, code, tests, and verified releases. Bridges directly to the private Build App.",
+      "keywords": ["build", "code", "bug", "deploy", "test", "repo", "api", "ui", "frontend", "backend", "script"],
+      "appBridge": { "name": "Build App", "url": "https://builder.mohammed-km.in/" },
+      "persona": { "name": "Build Desk", "color": "#047857", "icon": "build" }
+    },
+    {
+      "key": "network",
+      "name": "network",
+      "topic": "Relationships, meeting prep, warm introductions, and follow-ups. Bridges to Network App.",
+      "charter": "Network Department (#network)\nDedicated context for people notes, circles, and warm introductions. Bridges directly to the private Network App.",
+      "keywords": ["network", "contact", "intro", "meeting", "follow-up", "circle", "relationship"],
+      "appBridge": { "name": "Network App", "url": "https://people.mohammed-km.in/" },
+      "persona": { "name": "Network Desk", "color": "#111111", "icon": "network" }
+    },
+    {
+      "key": "operations",
+      "name": "operations",
+      "topic": "Finance ledger, recurring bills, contracts, and day-to-day operations. Bridges to Operations App.",
+      "charter": "Operations Department (#operations)\nDedicated context for finance tracking, renewals, and operational admin. Bridges directly to the private Operations App.",
+      "keywords": ["finance", "expense", "budget", "invoice", "tax", "bill", "subscription", "contract", "operations"],
+      "appBridge": { "name": "Operations App", "url": "https://finance.mohammed-km.in/" },
+      "persona": { "name": "Operations Desk", "color": "#b45309", "icon": "operations" }
+    },
+    {
+      "key": "health",
+      "name": "health",
+      "topic": "Workouts, nutrition, sleep, and medical logs. Bridges to Health App.",
+      "charter": "Health Department (#health)\nDedicated context for training logs, nutrition check-ins, and sleep metrics. Bridges directly to the private Health App.",
+      "keywords": ["health", "workout", "diet", "sleep", "protein", "run", "gym", "medical", "fitness"],
+      "appBridge": { "name": "Health App", "url": "https://fitness.mohammed-km.in/" },
+      "persona": { "name": "Health Desk", "color": "#0f766e", "icon": "health" }
+    }
+  ]
+}

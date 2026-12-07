@@ -1,0 +1,7 @@
+node_modules/
+.env
+departments.json
+data/
+.cache/
+*.log
+.DS_Store
