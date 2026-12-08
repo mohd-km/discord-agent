@@ -13,7 +13,7 @@ class ThreadStore {
   }
 
   fileFor(channelKey) {
-    const safe = String(channelKey || 'general').replace(/[^a-z0-9_-]+/gi, '_').toLowerCase();
+    const safe = String(channelKey || 'orchestrator').replace(/[^a-z0-9_-]+/gi, '_').toLowerCase();
     return path.join(this.dataDir, `${safe}.jsonl`);
   }
 

@@ -26,7 +26,7 @@ function loadConfig() {
 }
 
 /**
- * Deterministic auto-router for #general and parallel #mention fan-out detector.
+ * Deterministic auto-router for #orchestrator and parallel #mention fan-out detector.
  */
 function routeMessage(text, config) {
   const clean = String(text || '');
@@ -41,9 +41,9 @@ function routeMessage(text, config) {
     return { mode: mentioned.length > 1 ? 'fanout' : 'direct', targets: mentioned, reason: 'explicit-mention' };
   }
 
-  // Keyword scoring for #general auto-routing
+  // Keyword scoring for #orchestrator auto-routing
   const lower = clean.toLowerCase();
-  let bestKey = 'general';
+  let bestKey = 'orchestrator';
   let bestScore = 0;
   for (const dept of config.departments) {
     const score = (dept.keywords || []).reduce((acc, kw) => acc + (lower.includes(kw.toLowerCase()) ? 1 : 0), 0);
@@ -52,7 +52,7 @@ function routeMessage(text, config) {
       bestKey = dept.key;
     }
   }
-  return { mode: 'auto', targets: [bestKey], reason: bestScore > 0 ? 'keyword-match' : 'default-general' };
+  return { mode: 'auto', targets: [bestKey], reason: bestScore > 0 ? 'keyword-match' : 'default-orchestrator' };
 }
 
 /**
@@ -123,7 +123,7 @@ async function syncServer(rest, guildId, config) {
   }
 
   const desired = [
-    { key: 'general', ...config.commandRoom },
+    { key: 'orchestrator', ...config.commandRoom },
     ...config.departments,
   ];
   const state = { guildId, categoryId: category.id, channels: {} };
@@ -254,7 +254,7 @@ class DiscordAgentDesk {
   }
 
   async handlePrompt(channelKey, prompt) {
-    const route = channelKey === 'general'
+    const route = (channelKey === 'orchestrator' || channelKey === 'general')
       ? routeMessage(prompt, this.config)
       : { mode: 'direct', targets: [channelKey], reason: 'channel-context' };
 
@@ -319,7 +319,7 @@ async function runSelfTest() {
     throw new Error('Owner lock failed');
   }
 
-  // 3. Auto-routing from #general & parallel #mention fan-out
+  // 3. Auto-routing from #orchestrator & parallel #mention fan-out
   const r1 = routeMessage('Debug the deploy script and API tests', config);
   if (r1.targets[0] !== 'build') throw new Error(`Expected build, got ${r1.targets[0]}`);
   const r2 = routeMessage('#research #operations compare cloud hosting cost benchmarks', config);
@@ -328,7 +328,7 @@ async function runSelfTest() {
   // 4. Slash commands + isolated JSONL thread storage
   desk.handleSlashCommand('build', 'engine', 'codex');
   desk.handleSlashCommand('build', 'tier', 'think');
-  const res = await desk.handlePrompt('general', '#research #build evaluate static site caching');
+  const res = await desk.handlePrompt('orchestrator', '#research #build evaluate static site caching');
   if (res.mode !== 'fanout' || res.results.length !== 2) throw new Error('Fan-out execution failed');
   if (store.recent('build', 5).length < 2) throw new Error('Thread store failed');
 
@@ -402,7 +402,7 @@ async function startGateway() {
       const ix = payload.d;
       const userId = ix.member?.user?.id || ix.user?.id;
       if (!desk.isAuthorized(userId)) return;
-      const key = idToKey.get(ix.channel_id) || 'general';
+      const key = idToKey.get(ix.channel_id) || 'orchestrator';
       const cmd = ix.data?.name || '';
       const arg = ix.data?.options?.[0]?.value || '';
       const reply = desk.handleSlashCommand(key, cmd, arg);

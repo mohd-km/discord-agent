@@ -10,10 +10,10 @@ Live interactive demo: [discord.mohammed-km.in](https://discord.mohammed-km.in/)
 
 Running every task through one long chat window creates context bleed: engineering logs collide with budget notes, research citations mix with workout logs, and you spend tokens re-explaining which project you mean.
 
-Splitting work into mutually exclusive, collectively exhaustive (MECE) department channels (`#general`, `#research`, `#build`, `#network`, `#operations`, `#health`) is an **efficiency measure**:
+Splitting work into mutually exclusive, collectively exhaustive (MECE) department channels (`#orchestrator`, `#research`, `#build`, `#network`, `#operations`, `#health`) is an **efficiency measure**:
 - Each channel carries its own pinned charter, dedicated local JSONL thread store, and default coding engine or effort tier.
 - Prompts sent inside `#build` stay scoped to engineering without dragging in `#health` or `#operations` history.
-- Sending a message in `#general` either auto-routes to the matching department or runs a parallel `#mention` fan-out (for example, `#research #build compare local vector stores`) and returns one unified synthesis.
+- Sending a message in `#orchestrator` either auto-routes to the matching department or runs a parallel `#mention` fan-out (for example, `#research #build compare local vector stores`) and returns one unified synthesis.
 
 ## Why Discord over Telegram for deep multi-stream work
 
@@ -57,7 +57,7 @@ This repository ships 100% standalone so you can run the Discord Agent Desk dire
 - **Zero-dependency Gateway & REST client:** Connects directly to Discord Gateway v10 WebSocket and REST API using Node 22 built-in `WebSocket` and `fetch`.
 - **Owner ID lock & slash commands:** Strictly ignores any user ID other than `DISCORD_OWNER_ID`. Supports `/stop`, `/engine`, `/tier`, and `/resume`.
 - **4-second burst coalescing:** Merges rapid multi-message bursts from the owner in the same channel into one coherent prompt before invoking the agent.
-- **Auto-routing & parallel `#mention` fan-out:** Messages in `#general` auto-route by department keywords or fan out in parallel across tagged channels.
+- **Auto-routing & parallel `#mention` fan-out:** Messages in `#orchestrator` auto-route by department keywords or fan out in parallel across tagged channels.
 - **Offline `--selftest`:** Verifies PNG avatar generation, owner lock, auto-routing, fan-out, slash commands, JSONL thread isolation, and burst coalescing without needing a live Discord token.
 
 ## Quick start

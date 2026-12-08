@@ -2,10 +2,10 @@
   "version": "1.0",
   "categoryName": "DEPARTMENTS",
   "commandRoom": {
-    "name": "general",
+    "name": "orchestrator",
     "topic": "Command Room: auto-routes incoming requests to the matching department or fans out across #mentions.",
-    "charter": "Command Room (#general)\nSend any request here for automatic department routing, or tag multiple channels (e.g. #research #build) to run parallel fan-out with a unified synthesis.",
-    "persona": { "name": "Desk Coordinator", "color": "#111111", "icon": "general" }
+    "charter": "Command Room (#orchestrator)\nSend any request here for automatic department routing, or tag multiple channels (e.g. #research #build) to run parallel fan-out with a unified synthesis.",
+    "persona": { "name": "Desk Coordinator", "color": "#111111", "icon": "orchestrator" }
   },
   "departments": [
     {
