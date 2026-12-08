@@ -22,4 +22,4 @@ npm run sync
 npm start
 ```
 
-`--sync-once` creates the `DEPARTMENTS` category, orders `#general`, `#research`, `#build`, `#network`, `#operations`, and `#health`, pins versioned charters, generates and uploads the geometric PNG webhook avatars, and registers `/stop`, `/engine`, `/tier`, and `/resume`.
+`--sync-once` creates the `DEPARTMENTS` category, orders `#orchestrator`, `#research`, `#build`, `#network`, `#operations`, and `#health`, pins versioned charters, generates and uploads the geometric PNG webhook avatars, and registers `/stop`, `/engine`, `/tier`, and `/resume`.

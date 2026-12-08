@@ -88,7 +88,7 @@ function iconHit(kind, sx, sy) {
       || distToSeg(sx, sy, 35, 44, 40, 32) <= w
       || distToSeg(sx, sy, 40, 32, 50, 32) <= w;
   }
-  // general: clean diamond / hub
+  // orchestrator: clean diamond / hub
   return distToSeg(sx, sy, 32, 16, 48, 32) <= w
     || distToSeg(sx, sy, 48, 32, 32, 48) <= w
     || distToSeg(sx, sy, 32, 48, 16, 32) <= w

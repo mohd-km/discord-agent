@@ -18,7 +18,7 @@ test('pure-Node PNG avatar generator produces valid PNG signature and bytes', ()
   assert.ok(buf.length > 200);
 });
 
-test('auto-router maps #general messages to MECE departments and detects parallel #mention fan-out', () => {
+test('auto-router maps #orchestrator messages to MECE departments and detects parallel #mention fan-out', () => {
   const cfg = loadConfig();
   const r1 = routeMessage('Check my recurring budget and subscription invoices', cfg);
   assert.equal(r1.targets[0], 'operations');
