@@ -57,6 +57,7 @@ class ProjectStore {
 
 class ProjectRooms {
   #pending = new Map();
+  #active = new Map();
 
   constructor({ config = [], store, state, rest, run, defaults = () => ({}) }) {
     this.config = new Map();
@@ -129,6 +130,22 @@ class ProjectRooms {
     return { thread, messages: messages.map(message => message.id) };
   }
 
+  handleSlashCommand(channel, command) {
+    const bound = this.store.find(channel);
+    if (!bound) return null;
+    if (!this.get(bound.fn, bound.project)) return 'This project room is disabled.';
+    if (command === 'stop') {
+      const active = this.#active.get(this.key(bound.fn, bound.project));
+      if (!active?.size) return 'No active run in this project.';
+      for (const controller of active) controller.abort();
+      return 'Stopped active runs in this project.';
+    }
+    if (command !== 'resume') return 'This command is available in department channels. Set project runner preferences in the project configuration.';
+    const turns = this.store.history(bound.fn, bound.project).slice(-4);
+    if (!turns.length) return 'No prior turns in this project.';
+    return `Recent project turns:\n${turns.map(turn => `- ${turn.role}: ${turn.content.slice(0, 90)}`).join('\n')}`;
+  }
+
   async handle(msg, channelKey) {
     const bound = this.store.find(msg.channel_id);
     const directive = /^\/project\s+([a-z][a-z0-9-]{0,62})\s+([\s\S]+)$/.exec(msg.content ?? '');
@@ -152,27 +169,40 @@ class ProjectRooms {
     let agent = specialist(prompt) ?? coordinator;
     const visited = new Set();
     let input = prompt;
-    let reply = '';
-    for (let hops = 0; hops <= 3; hops++) {
-      visited.add(agent);
-      const preferences = Object.hasOwn(agents, agent) ? agents[agent] : {};
-      const out = await this.run({
-        department: agent, prompt: input, history, ...this.defaults(fn),
-        scopeKey: `discord:project:${fn}:${project}`,
-        instructions: preferences.instructions,
-        specialists: Object.entries(agents).filter(([id, row]) => row.active === true && !visited.has(id))
-          .map(([id]) => id),
-        ...(preferences.engine ? { engine: preferences.engine } : {}),
-        ...(preferences.tier ? { tier: preferences.tier } : {})
-      });
-      reply = out.text;
-      const next = specialist(out.handoff ? '@' + out.handoff : reply);
-      if (hops === 3 || !next || visited.has(next)) break;
-      input = `Project request:\n${prompt}\n\nHandoff from ${agent}:\n${reply}`;
-      agent = next;
+    const key = this.key(fn, project);
+    const controller = new AbortController();
+    const active = this.#active.get(key) ?? new Set();
+    active.add(controller);
+    this.#active.set(key, active);
+    try {
+      let reply = '';
+      for (let hops = 0; hops <= 3; hops++) {
+        visited.add(agent);
+        const preferences = Object.hasOwn(agents, agent) ? agents[agent] : {};
+        const out = await this.run({
+          department: agent, prompt: input, history, ...this.defaults(fn), signal: controller.signal,
+          scopeKey: `discord:project:${fn}:${project}`,
+          instructions: preferences.instructions,
+          specialists: Object.entries(agents).filter(([id, row]) => row.active === true && !visited.has(id))
+            .map(([id]) => id),
+          ...(preferences.engine ? { engine: preferences.engine } : {}),
+          ...(preferences.tier ? { tier: preferences.tier } : {})
+        });
+        if (controller.signal.aborted) return true;
+        reply = out.text;
+        const next = specialist(out.handoff ? '@' + out.handoff : reply);
+        if (hops === 3 || !next || visited.has(next)) break;
+        input = `Project request:\n${prompt}\n\nHandoff from ${agent}:\n${reply}`;
+        agent = next;
+      }
+      const replies = await this.post(thread, reply, { replyTo: bound ? msg.id : null });
+      for (const response of replies) this.store.turn(fn, project, response.id, 'assistant', response.content ?? reply);
+    } catch (error) {
+      if (!controller.signal.aborted) throw error;
+    } finally {
+      active.delete(controller);
+      if (!active.size) this.#active.delete(key);
     }
-    const replies = await this.post(thread, reply, { replyTo: bound ? msg.id : null });
-    for (const response of replies) this.store.turn(fn, project, response.id, 'assistant', response.content ?? reply);
     return true;
   }
 }
