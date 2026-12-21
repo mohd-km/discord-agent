@@ -9,10 +9,10 @@
     "sync": "node src/daemon.cjs --sync-once",
     "selftest": "node src/daemon.cjs --selftest",
     "setup": "node setup.cjs",
-    "test": "node --test test/selftest.cjs"
+    "test": "node --test"
   },
   "engines": {
-    "node": ">=22.0.0"
+    "node": ">=22.13.0"
   },
   "keywords": [
     "discord",
