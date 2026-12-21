@@ -3,6 +3,7 @@
 const fs = require('fs');
 const path = require('path');
 const { buildGeometricAvatarDataUri } = require('./avatar.cjs');
+const { ProjectStore, ProjectRooms } = require('./projects.cjs');
 const { ThreadStore } = require('./store.cjs');
 const { runAgent } = require('./runner.cjs');
 
@@ -20,7 +21,7 @@ if (fs.existsSync(envPath)) {
 }
 
 function loadConfig() {
-  const userPath = path.join(ROOT, 'departments.json');
+  const userPath = process.env.DISCORD_CONFIG || path.join(ROOT, 'departments.json');
   const fallback = path.join(ROOT, 'departments.example.json');
   return JSON.parse(fs.readFileSync(fs.existsSync(userPath) ? userPath : fallback, 'utf8'));
 }
@@ -346,6 +347,23 @@ async function runSelfTest() {
   return true;
 }
 
+function projectRooms(config, state, rest, defaults) {
+  const data = process.env.DISCORD_DATA_DIR || path.join(ROOT, 'data');
+  fs.mkdirSync(data, { recursive: true, mode: 0o700 });
+  const store = new ProjectStore(path.join(data, 'projects.sqlite'));
+  const rooms = new ProjectRooms({ config: config.projects, store, state, rest, run: runAgent, defaults });
+  return { rooms, store };
+}
+
+async function mirrorProject(fn, project, content) {
+  const token = process.env.DISCORD_BOT_TOKEN;
+  if (!token || !fn || !project || !content?.trim()) throw new Error('Expected bot token and --mirror FUNCTION PROJECT CONTENT');
+  const state = JSON.parse(fs.readFileSync(path.join(ROOT, '.cache', 'discord_channels.json'), 'utf8'));
+  const { rooms, store } = projectRooms(loadConfig(), state, new DiscordRestClient(token));
+  try { return await rooms.mirror(fn, project, content); }
+  finally { store.close(); }
+}
+
 async function startGateway() {
   const token = process.env.DISCORD_BOT_TOKEN;
   const guildId = process.env.DISCORD_GUILD_ID;
@@ -360,6 +378,8 @@ async function startGateway() {
   const store = new ThreadStore(path.join(ROOT, 'data', 'threads'));
   const desk = new DiscordAgentDesk({ config, ownerId, store, rest, state });
 
+  const { rooms, store: projectStore } = projectRooms(config, state, rest, key => desk.getPrefs(key));
+  const pendingMessages = new Set();
   const idToKey = new Map(Object.entries(state.channels).map(([k, v]) => [v.id, k]));
   const burstMs = Number(process.env.DISCORD_BURST_MS) || 4000;
   const coalescer = new BurstCoalescer(burstMs, async (channelId, mergedText) => {
@@ -396,8 +416,15 @@ async function startGateway() {
     } else if (payload.t === 'MESSAGE_CREATE') {
       const msg = payload.d;
       if (!msg || msg.author?.bot || !desk.isAuthorized(msg.author?.id)) return;
-      if (!idToKey.has(msg.channel_id)) return;
-      coalescer.push(msg.channel_id, msg.content || '');
+      if (msg.guild_id !== guildId || !msg.content?.trim()) return;
+      const key = idToKey.get(msg.channel_id);
+      const processing = rooms.handle(msg, key);
+      pendingMessages.add(processing);
+      try {
+        if (!await processing && key) coalescer.push(msg.channel_id, msg.content);
+      } catch (error) {
+        console.error('Project room processing failed:', error.message);
+      } finally { pendingMessages.delete(processing); }
     } else if (payload.t === 'INTERACTION_CREATE') {
       const ix = payload.d;
       const userId = ix.member?.user?.id || ix.user?.id;
@@ -415,6 +442,7 @@ async function startGateway() {
 
   ws.addEventListener('close', () => {
     if (hbTimer) clearInterval(hbTimer);
+    void Promise.allSettled([...pendingMessages]).then(() => projectStore.close());
     console.log('Gateway disconnected. Reconnecting in 5s...');
     setTimeout(startGateway, 5000);
   });
@@ -422,7 +450,11 @@ async function startGateway() {
 
 if (require.main === module) {
   const args = process.argv.slice(2);
-  if (args.includes('--selftest')) {
+  if (args[0] === '--mirror') {
+    mirrorProject(args[1], args[2], args.slice(3).join(' '))
+      .then(result => console.log(JSON.stringify(result)))
+      .catch(error => { console.error(error.message); process.exitCode = 1; });
+  } else if (args.includes('--selftest')) {
     runSelfTest().catch((e) => { console.error(e); process.exit(1); });
   } else if (args.includes('--sync-once')) {
     const token = process.env.DISCORD_BOT_TOKEN;

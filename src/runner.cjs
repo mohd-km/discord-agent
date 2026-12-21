@@ -12,7 +12,7 @@ const execFileAsync = promisify(execFile);
  * - openai (OpenAI-compatible chat completions API)
  * - mock (deterministic local responder for --selftest and offline demos)
  */
-async function runAgent({ department, prompt, history = [], engine, tier = 'fast', signal }) {
+async function runAgent({ department, prompt, history = [], engine, tier = 'fast', signal, specialists = [] }) {
   const mode = (process.env.AGENT_RUNNER || 'mock').toLowerCase();
   const chosenEngine = engine || process.env.AGENT_CLI_ENGINE || 'claude';
   const contextLines = history.slice(-6).map((h) => `${h.role}: ${h.content}`).join('\n');
@@ -20,6 +20,7 @@ async function runAgent({ department, prompt, history = [], engine, tier = 'fast
     `Department: #${department}`,
     `Effort tier: ${tier}`,
     contextLines ? `Recent department context:\n${contextLines}` : '',
+    specialists.length ? `To hand off the project, start your reply with one active specialist mention followed by a brief: ${specialists.map(id => '@' + id).join(', ')}.` : '',
     `User request: ${prompt}`,
   ].filter(Boolean).join('\n\n');
 
@@ -34,7 +35,8 @@ async function runAgent({ department, prompt, history = [], engine, tier = 'fast
   }
 
   if (mode === 'cli') {
-    const args = chosenEngine === 'claude' ? ['-p', fullPrompt] : [fullPrompt];
+    const args = chosenEngine === 'codex' ? ['exec', fullPrompt] :
+      ['claude', 'gemini', 'agy'].includes(chosenEngine) ? ['-p', fullPrompt] : [fullPrompt];
     const { stdout } = await execFileAsync(chosenEngine, args, { timeout: 120000, signal });
     return { ok: true, runner: 'cli', engine: chosenEngine, tier, text: stdout.trim() };
   }
@@ -43,11 +45,11 @@ async function runAgent({ department, prompt, history = [], engine, tier = 'fast
     const res = await fetch(process.env.AGENT_WEBHOOK_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ department, prompt, history, engine: chosenEngine, tier }),
+      body: JSON.stringify({ department, prompt, history, engine: chosenEngine, tier, specialists }),
       signal: signal || AbortSignal.timeout(60000),
     });
     const data = await res.json();
-    return { ok: res.ok, runner: 'webhook', engine: chosenEngine, tier, text: data.reply || data.text || JSON.stringify(data) };
+    return { ok: res.ok, runner: 'webhook', engine: chosenEngine, tier, text: data.reply || data.text || JSON.stringify(data), handoff: data.handoff };
   }
 
   if (mode === 'openai' && process.env.OPENAI_API_KEY) {

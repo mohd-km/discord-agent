@@ -1,6 +1,6 @@
 # Discord Agent Desk
 
-A zero-dependency Node.js Discord server bridge and declarative multi-channel agent desk adapted from my daily personal workspace. All personal server IDs, owner IDs, and private endpoints were removed so anyone can provision their own private department server in one command.
+A zero-dependency Node.js Discord server bridge and declarative multi-channel agent desk for running a private workspace with configurable function channels and project rooms.
 
 Live interactive demo: [discord.mohammed-km.in](https://discord.mohammed-km.in/)
 
@@ -14,41 +14,6 @@ Splitting work into mutually exclusive, collectively exhaustive (MECE) departmen
 - Each channel carries its own pinned charter, dedicated local JSONL thread store, and default coding engine or effort tier.
 - Prompts sent inside `#build` stay scoped to engineering without dragging in `#health` or `#operations` history.
 - Sending a message in `#orchestrator` either auto-routes to the matching department or runs a parallel `#mention` fan-out (for example, `#research #build compare local vector stores`) and returns one unified synthesis.
-
-## Why Discord over Telegram for deep multi-stream work
-
-I use both Telegram and Discord as front doors to the same underlying system, and each shines in a different role:
-
-| Dimension | Telegram Agent Control Desk | Discord Agent Desk |
-| --- | --- | --- |
-| Primary strength | Fast single-thread mobile alerts, approvals, and quick commands | Structured multi-channel workspace for parallel workstreams |
-| Context isolation | One linear chat stream (relying on quoted replies) | Dedicated department channels + threads with isolated history |
-| Identity & clarity | One bot persona | Single bot driving distinct per-department webhook personas and generated PNG avatars |
-| Fan-out | Sequential commands | Parallel `#mention` fan-out across departments with synthesis |
-
-## How Discord, Telegram, and the private apps connect
-
-In my distributed architecture, **Discord and Telegram are two front doors into the same shared brain**:
-- **Telegram** handles fast mobile pings, inline Approve/Decline cards, and quick Tier-0 lookups on the go.
-- **Discord** handles deeper multi-department sessions where each channel bridges directly to its corresponding private web app:
-  - `#research` bridges to the **Research App** (cited reports and deep reading)
-  - `#build` bridges to the **Build App** (specs, approvals, and deployments)
-  - `#network` bridges to the **Network App** (contacts, circles, and meeting prep)
-  - `#operations` bridges to the **Operations App** (finance ledger, recurring bills, and contracts)
-  - `#health` bridges to the **Health App** (workouts, diet, sleep, and medical logs)
-
-```mermaid
-flowchart LR
-  TG[Telegram Front Door\nMobile Alerts & Approvals] --> HUB[Shared Task & Memory Layer]
-  DC[Discord Agent Desk\nMulti-Channel Departments] --> HUB
-  DC --> R[#research -> Research App]
-  DC --> B[#build -> Build App]
-  DC --> N[#network -> Network App]
-  DC --> O[#operations -> Operations App]
-  DC --> H[#health -> Health App]
-```
-
-This repository ships 100% standalone so you can run the Discord Agent Desk directly on your own machine with any coding CLI (`claude`, `codex`, `gemini`), HTTP webhook, or OpenAI-compatible API, with zero dependency on external hubs.
 
 ## Core features
 
@@ -92,3 +57,36 @@ npm start
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+## Project rooms
+
+Project rooms are opt-in. Add a `projects` array to your `departments.json` or point `DISCORD_CONFIG` to your private config file.
+
+```json
+[
+  {
+    "function": "build",
+    "project": "sample",
+    "enabled": true,
+    "coordinator": "coordinator",
+    "agents": { "reviewer": { "active": true, "engine": "codex" } }
+  }
+]
+```
+
+The first `/project sample Check the build` message in the function channel, or the first app mirror, creates the Discord thread. Alternatively set `threadId` to bind an existing thread. The function/project pair and project turn history are stored in `data/projects.sqlite`. Start an ordinary message in the thread to reach its coordinator, start with `@reviewer` to select the active specialist, or use Discord Reply to bring a specific saved turn into scope. A runner can request another active specialist by starting its output with `@name`. Each chain permits up to three handoffs and skips agents already visited.
+
+Give the bot permission to create public threads and send messages in threads within your private server. After `npm run sync`, a trusted app can mirror a status without triggering a run or notifying channel members:
+
+```sh
+node src/daemon.cjs --mirror build sample "Build checks passed"
+```
+
+The CLI and daemon share the same channel cache and `DISCORD_DATA_DIR`. If Discord creates the thread but the local binding has not been saved, configure the existing thread ID explicitly before retrying.
+
+## Connecting with sibling tools
+
+- [Memory Hub](https://github.com/mohd-km/memory-hub) can mirror selected job progress by calling `node src/daemon.cjs --mirror build sample "$summary"` from its trusted task hook. From a Discord-side runner, use `hub-track context-handoff cli "<context-id>" "<instruction>"` to open an authorized continuation.
+- Use [Agent Engine](https://github.com/mohd-km/agent-engine) as a runner via `AGENT_RUNNER=cli`. Point `AGENT_CLI_ENGINE` at a local executable script whose body is `exec agent-mesh run -- "$1"`.
+- [Inbound Email Agent](https://github.com/mohd-km/inbound-email-agent) can use the same `--mirror` command as its `createIntake({ resultSink })` hook. Pass an explicitly selected result summary as the final argument.
+- A [People Network](https://github.com/mohd-km/people-network) host can mirror a selected meeting-prep or warm-path update with `node src/daemon.cjs --mirror network sample "$summary"` after enabling `sample` for the network function. Keep contact records inside the source app.
