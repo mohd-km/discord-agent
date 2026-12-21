@@ -66,3 +66,27 @@ test('uses an existing dedicated project channel and its configured role instruc
   assert.equal(await rooms.handle({ id: '1', channel_id: '900', content: '@qa Verify' }), true);
   assert.deepEqual(requests.map(request => request.endpoint), ['/channels/900/messages']);
 });
+
+test('project resume exposes only turns from the bound project', t => {
+  const { rooms, store } = setup(t, () => {}, { channelId: '900' });
+  store.turn('build', 'bridge', '1', 'user', 'Project turn');
+  store.turn('build', 'other', '2', 'user', 'Different project');
+  assert.match(rooms.handleSlashCommand('900', 'resume'), /Project turn/);
+  assert.doesNotMatch(rooms.handleSlashCommand('900', 'resume'), /Different project/);
+  assert.match(rooms.handleSlashCommand('900', 'engine'), /department channels/);
+  assert.equal(rooms.handleSlashCommand('999', 'resume'), null);
+});
+
+test('project stop cancels a room run before a reply is posted', async t => {
+  const started = Promise.withResolvers();
+  const { rooms, requests } = setup(t, ({ signal }) => new Promise((_resolve, reject) => {
+    signal.addEventListener('abort', () => reject(signal.reason), { once: true });
+    started.resolve();
+  }), { channelId: '900' });
+  const result = rooms.handle({ id: '1', channel_id: '900', content: 'Work in this room' });
+  await started.promise;
+  assert.equal(rooms.handleSlashCommand('999', 'stop'), null);
+  assert.match(rooms.handleSlashCommand('900', 'stop'), /Stopped/);
+  assert.equal(await result, true);
+  assert.equal(requests.length, 0);
+});

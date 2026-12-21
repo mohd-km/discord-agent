@@ -428,14 +428,15 @@ async function startGateway() {
     } else if (payload.t === 'INTERACTION_CREATE') {
       const ix = payload.d;
       const userId = ix.member?.user?.id || ix.user?.id;
-      if (!desk.isAuthorized(userId)) return;
-      const key = idToKey.get(ix.channel_id) || 'orchestrator';
+      if (!desk.isAuthorized(userId) || ix.guild_id !== guildId || ix.type !== 2) return;
+      const key = idToKey.get(ix.channel_id);
       const cmd = ix.data?.name || '';
       const arg = ix.data?.options?.[0]?.value || '';
-      const reply = desk.handleSlashCommand(key, cmd, arg);
+      const reply = rooms.handleSlashCommand(ix.channel_id, cmd)
+        ?? (key ? desk.handleSlashCommand(key, cmd, arg) : 'Open an enabled department or project channel.');
       await rest.request('POST', `/interactions/${ix.id}/${ix.token}/callback`, {
         type: 4,
-        data: { content: reply, flags: 64 },
+        data: { content: reply, flags: 64, allowed_mentions: { parse: [] } },
       });
     }
   });
