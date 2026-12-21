@@ -61,8 +61,10 @@ class ProjectRooms {
   constructor({ config = [], store, state, rest, run, defaults = () => ({}) }) {
     this.config = new Map();
     for (const spec of config) {
+      const channel = spec.channelId ?? spec.threadId;
       if (!slug.test(spec.function) || !slug.test(spec.project) ||
-          (spec.threadId !== undefined && !snowflake.test(spec.threadId))) {
+          (spec.channelId !== undefined && spec.threadId !== undefined) ||
+          (channel !== undefined && !snowflake.test(channel))) {
         throw new Error('Invalid project room configuration');
       }
       const key = this.key(spec.function, spec.project);
@@ -72,7 +74,7 @@ class ProjectRooms {
       }
       if (this.config.has(key)) throw new Error('Duplicate project room');
       this.config.set(key, spec);
-      if (spec.enabled && spec.threadId) store.bind(spec.function, spec.project, String(spec.threadId));
+      if (spec.enabled && channel) store.bind(spec.function, spec.project, String(channel));
     }
     Object.assign(this, { store, state, rest, run, defaults });
   }
@@ -156,6 +158,8 @@ class ProjectRooms {
       const preferences = Object.hasOwn(agents, agent) ? agents[agent] : {};
       const out = await this.run({
         department: agent, prompt: input, history, ...this.defaults(fn),
+        scopeKey: `discord:project:${fn}:${project}`,
+        instructions: preferences.instructions,
         specialists: Object.entries(agents).filter(([id, row]) => row.active === true && !visited.has(id))
           .map(([id]) => id),
         ...(preferences.engine ? { engine: preferences.engine } : {}),

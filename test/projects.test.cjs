@@ -55,3 +55,14 @@ test('specialist chains cap at three handoffs and skip inactive agents', async t
   await rooms.handle({ id: '1', channel_id: '123', content: '/project bridge @paused inspect' }, 'build');
   assert.deepEqual(ran, ['coordinator', 'a', 'b', 'c']);
 });
+
+test('uses an existing dedicated project channel and its configured role instructions', async t => {
+  const { rooms, requests } = setup(t, async args => {
+    assert.equal(args.department, 'qa');
+    assert.equal(args.instructions, 'Check the release evidence.');
+    assert.equal(args.scopeKey, 'discord:project:build:bridge');
+    return { text: 'Checked' };
+  }, { channelId: '900', agents: { qa: { active: true, instructions: 'Check the release evidence.' } } });
+  assert.equal(await rooms.handle({ id: '1', channel_id: '900', content: '@qa Verify' }), true);
+  assert.deepEqual(requests.map(request => request.endpoint), ['/channels/900/messages']);
+});
