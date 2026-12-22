@@ -47,7 +47,7 @@ npm start
 
 | Tool | Live Demo | Repository |
 | --- | --- | --- |
-| Personal Operating System | [brain.mohammed-km.in](https://brain.mohammed-km.in) | Overview |
+| Digital Brain Architecture | [brain.mohammed-km.in](https://brain.mohammed-km.in) | Overview |
 | Agent Council | [council.mohammed-km.in](https://council.mohammed-km.in) | [agent-council](https://github.com/mohd-km/agent-council) |
 | Personal Agent Memory Hub | [hub.mohammed-km.in](https://hub.mohammed-km.in) | [memory-hub](https://github.com/mohd-km/memory-hub) |
 | Discord Agent Desk | [discord.mohammed-km.in](https://discord.mohammed-km.in) | [discord-agent](https://github.com/mohd-km/discord-agent) |
