@@ -10,10 +10,11 @@ Live interactive demo: [discord.mohammed-km.in](https://discord.mohammed-km.in/)
 
 Running every task through one long chat window creates context bleed: engineering logs collide with budget notes, research citations mix with workout logs, and you spend tokens re-explaining which project you mean.
 
-Splitting work into mutually exclusive, collectively exhaustive (MECE) department channels (`#orchestrator`, `#research`, `#build`, `#network`, `#operations`, `#health`) is an **efficiency measure**:
+Splitting work into a top-level `#memory` front door (renamed from `#mkm`, preserving `mkm`/`memory`/`orchestrator` internal aliases), **5 mutually exclusive specialist departments** (`#research`, `#build`, `#operations`, `#network`, `#health`; `#orchestrator` retired), and **`#council` pinned at position 0 atop `projects`** ahead of `#<project-slug>` war rooms is an **efficiency measure**:
 - Each channel carries its own pinned charter, dedicated local JSONL thread store, and default coding engine or effort tier.
-- Prompts sent inside `#build` stay scoped to engineering without dragging in `#health` or `#operations` history.
-- Sending a message in `#orchestrator` either auto-routes to the matching department or runs a parallel `#mention` fan-out (for example, `#research #build compare local vector stores`) and returns one unified synthesis.
+- **Two-way conversation-only standard across all 6 persona channels** (`#memory`, `#research`, `#build`, `#operations`, `#network`, `#health`): persona channels are strictly for back-and-forth dialogue with intelligent assistants; one-way reminders and status pings route to app push notifications instead.
+- **Fail-open Memory <-> Council mirroring:** `#council` sits pinned at position 0 atop `projects` (protected as a reserved slug) and mirrors fail-open with the docked Personal Council in [Memory Hub](https://hub.mohammed-km.in) and [Agent Civilization](https://civilization.mohammed-km.in).
+- Sending a message in `#memory` either auto-routes to the matching specialist department or runs a parallel `#mention` fan-out (for example, `#research #build compare local vector stores`) and returns one unified synthesis.
 
 ## Core features
 
@@ -22,7 +23,7 @@ Splitting work into mutually exclusive, collectively exhaustive (MECE) departmen
 - **Zero-dependency Gateway & REST client:** Connects directly to Discord Gateway v10 WebSocket and REST API using Node 22 built-in `WebSocket` and `fetch`.
 - **Owner ID lock & slash commands:** Strictly ignores any user ID other than `DISCORD_OWNER_ID`. Supports `/stop`, `/engine`, `/tier`, and `/resume`.
 - **4-second burst coalescing:** Merges rapid multi-message bursts from the owner in the same channel into one coherent prompt before invoking the agent.
-- **Auto-routing & parallel `#mention` fan-out:** Messages in `#orchestrator` auto-route by department keywords or fan out in parallel across tagged channels.
+- **Auto-routing & parallel `#mention` fan-out:** Messages in `#memory` (preserving `mkm`/`memory`/`orchestrator` aliases) auto-route by department keywords or fan out in parallel across tagged channels.
 - **Offline `--selftest`:** Verifies PNG avatar generation, owner lock, auto-routing, fan-out, slash commands, JSONL thread isolation, and burst coalescing without needing a live Discord token.
 
 ## Quick start
@@ -46,7 +47,9 @@ npm start
 
 | Tool | Live Demo | Repository |
 | --- | --- | --- |
-| Digital Brain Architecture | [brain.mohammed-km.in](https://brain.mohammed-km.in) | Overview |
+| Personal Operating System | [brain.mohammed-km.in](https://brain.mohammed-km.in) | Overview |
+| Agent Civilization | [civilization.mohammed-km.in](https://civilization.mohammed-km.in) | [agent-civilization](https://github.com/mohd-km/agent-civilization) |
+| Personal Agent Memory Hub | [hub.mohammed-km.in](https://hub.mohammed-km.in) | [memory-hub](https://github.com/mohd-km/memory-hub) |
 | Discord Agent Desk | [discord.mohammed-km.in](https://discord.mohammed-km.in) | [discord-agent](https://github.com/mohd-km/discord-agent) |
 | Telegram Agent Control Desk | [telegram.mohammed-km.in](https://telegram.mohammed-km.in) | [telegram-agent](https://github.com/mohd-km/telegram-agent) |
 | Personal Finance Tracker | [finance.mohammed-km.in](https://finance.mohammed-km.in) | [finance-tracker](https://github.com/mohd-km/finance-tracker) |

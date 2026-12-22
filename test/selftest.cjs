@@ -18,8 +18,16 @@ test('pure-Node PNG avatar generator produces valid PNG signature and bytes', ()
   assert.ok(buf.length > 200);
 });
 
-test('auto-router maps #orchestrator messages to MECE departments and detects parallel #mention fan-out', () => {
+test('auto-router maps #memory front door (preserving mkm/orchestrator aliases) to 5 specialist departments and detects parallel #mention fan-out', () => {
   const cfg = loadConfig();
+  assert.equal(cfg.commandRoom.name, 'memory');
+  assert.deepEqual(cfg.commandRoom.aliases, ['mkm', 'memory', 'orchestrator']);
+  assert.deepEqual(cfg.departments.map((d) => d.key).sort(), ['build', 'health', 'network', 'operations', 'research']);
+  assert.equal(cfg.projectsCategory.councilRoom.name, 'council');
+  assert.equal(cfg.projectsCategory.councilRoom.position, 0);
+  assert.equal(cfg.projectsCategory.councilRoom.mirrorMode, 'fail-open');
+  assert.equal(cfg.conversationPolicy, 'two-way-conversation-only');
+
   const r1 = routeMessage('Check my recurring budget and subscription invoices', cfg);
   assert.equal(r1.targets[0], 'operations');
 
@@ -29,6 +37,9 @@ test('auto-router maps #orchestrator messages to MECE departments and detects pa
   const r3 = routeMessage('#research #build evaluate local vector index tradeoffs', cfg);
   assert.equal(r3.mode, 'fanout');
   assert.deepEqual(r3.targets, ['research', 'build']);
+
+  const r4 = routeMessage('Good morning', cfg);
+  assert.equal(r4.targets[0], 'memory');
 });
 
 test('owner ID lock rejects strangers and slash commands update channel preferences', async () => {
