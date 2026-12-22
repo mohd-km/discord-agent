@@ -13,7 +13,7 @@ Running every task through one long chat window creates context bleed: engineeri
 Splitting work into a top-level `#memory` front door (renamed from `#mkm`, preserving `mkm`/`memory`/`orchestrator` internal aliases), **5 mutually exclusive specialist departments** (`#research`, `#build`, `#operations`, `#network`, `#health`; `#orchestrator` retired), and **`#council` pinned at position 0 atop `projects`** ahead of `#<project-slug>` war rooms is an **efficiency measure**:
 - Each channel carries its own pinned charter, dedicated local JSONL thread store, and default coding engine or effort tier.
 - **Two-way conversation-only standard across all 6 persona channels** (`#memory`, `#research`, `#build`, `#operations`, `#network`, `#health`): persona channels are strictly for back-and-forth dialogue with intelligent assistants; one-way reminders and status pings route to app push notifications instead.
-- **Fail-open Memory <-> Council mirroring:** `#council` sits pinned at position 0 atop `projects` (protected as a reserved slug) and mirrors fail-open with the docked Personal Council in [Memory Hub](https://hub.mohammed-km.in) and [Agent Civilization](https://civilization.mohammed-km.in).
+- **Fail-open Memory <-> Council mirroring:** `#council` sits pinned at position 0 atop `projects` (protected as a reserved slug) and mirrors fail-open with the docked Personal Council in [Memory Hub](https://hub.mohammed-km.in) and [Agent Council](https://council.mohammed-km.in).
 - Sending a message in `#memory` either auto-routes to the matching specialist department or runs a parallel `#mention` fan-out (for example, `#research #build compare local vector stores`) and returns one unified synthesis.
 
 ## Core features
@@ -48,7 +48,7 @@ npm start
 | Tool | Live Demo | Repository |
 | --- | --- | --- |
 | Personal Operating System | [brain.mohammed-km.in](https://brain.mohammed-km.in) | Overview |
-| Agent Civilization | [civilization.mohammed-km.in](https://civilization.mohammed-km.in) | [agent-civilization](https://github.com/mohd-km/agent-civilization) |
+| Agent Council | [council.mohammed-km.in](https://council.mohammed-km.in) | [agent-council](https://github.com/mohd-km/agent-council) |
 | Personal Agent Memory Hub | [hub.mohammed-km.in](https://hub.mohammed-km.in) | [memory-hub](https://github.com/mohd-km/memory-hub) |
 | Discord Agent Desk | [discord.mohammed-km.in](https://discord.mohammed-km.in) | [discord-agent](https://github.com/mohd-km/discord-agent) |
 | Telegram Agent Control Desk | [telegram.mohammed-km.in](https://telegram.mohammed-km.in) | [telegram-agent](https://github.com/mohd-km/telegram-agent) |
