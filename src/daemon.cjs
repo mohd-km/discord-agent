@@ -26,8 +26,10 @@ function loadConfig() {
   return JSON.parse(fs.readFileSync(fs.existsSync(userPath) ? userPath : fallback, 'utf8'));
 }
 
+const FRONT_DOOR_ALIASES = new Set(['memory', 'mkm', 'orchestrator', 'general']);
+
 /**
- * Deterministic auto-router for #orchestrator and parallel #mention fan-out detector.
+ * Deterministic auto-router for #memory (preserving mkm/memory/orchestrator aliases) and parallel #mention fan-out detector.
  */
 function routeMessage(text, config) {
   const clean = String(text || '');
@@ -42,9 +44,10 @@ function routeMessage(text, config) {
     return { mode: mentioned.length > 1 ? 'fanout' : 'direct', targets: mentioned, reason: 'explicit-mention' };
   }
 
-  // Keyword scoring for #orchestrator auto-routing
+  // Keyword scoring for #memory front-door auto-routing
   const lower = clean.toLowerCase();
-  let bestKey = 'orchestrator';
+  const defaultDoor = (config.commandRoom && config.commandRoom.name) || 'memory';
+  let bestKey = defaultDoor;
   let bestScore = 0;
   for (const dept of config.departments) {
     const score = (dept.keywords || []).reduce((acc, kw) => acc + (lower.includes(kw.toLowerCase()) ? 1 : 0), 0);
@@ -53,7 +56,7 @@ function routeMessage(text, config) {
       bestKey = dept.key;
     }
   }
-  return { mode: 'auto', targets: [bestKey], reason: bestScore > 0 ? 'keyword-match' : 'default-orchestrator' };
+  return { mode: 'auto', targets: [bestKey], reason: bestScore > 0 ? 'keyword-match' : 'default-front-door' };
 }
 
 /**
@@ -124,7 +127,7 @@ async function syncServer(rest, guildId, config) {
   }
 
   const desired = [
-    { key: 'orchestrator', ...config.commandRoom },
+    { key: (config.commandRoom && config.commandRoom.name) || 'memory', ...config.commandRoom },
     ...config.departments,
   ];
   const state = { guildId, categoryId: category.id, channels: {} };
@@ -255,7 +258,10 @@ class DiscordAgentDesk {
   }
 
   async handlePrompt(channelKey, prompt) {
-    const route = (channelKey === 'orchestrator' || channelKey === 'general')
+    const normalizedKey = String(channelKey || '').toLowerCase();
+    const isFrontDoor = FRONT_DOOR_ALIASES.has(normalizedKey)
+      || (this.config.commandRoom && (this.config.commandRoom.aliases || []).includes(normalizedKey));
+    const route = isFrontDoor
       ? routeMessage(prompt, this.config)
       : { mode: 'direct', targets: [channelKey], reason: 'channel-context' };
 
@@ -320,7 +326,7 @@ async function runSelfTest() {
     throw new Error('Owner lock failed');
   }
 
-  // 3. Auto-routing from #orchestrator & parallel #mention fan-out
+  // 3. Auto-routing from #memory (aliases preserved) & parallel #mention fan-out
   const r1 = routeMessage('Debug the deploy script and API tests', config);
   if (r1.targets[0] !== 'build') throw new Error(`Expected build, got ${r1.targets[0]}`);
   const r2 = routeMessage('#research #operations compare cloud hosting cost benchmarks', config);
@@ -329,7 +335,9 @@ async function runSelfTest() {
   // 4. Slash commands + isolated JSONL thread storage
   desk.handleSlashCommand('build', 'engine', 'codex');
   desk.handleSlashCommand('build', 'tier', 'think');
-  const res = await desk.handlePrompt('orchestrator', '#research #build evaluate static site caching');
+  const res = await desk.handlePrompt('memory', '#research #build evaluate static site caching');
+  const resAlias = await desk.handlePrompt('orchestrator', 'Debug the deploy script and API tests');
+  if (resAlias.results[0].department !== 'build') throw new Error('Front-door alias routing failed');
   if (res.mode !== 'fanout' || res.results.length !== 2) throw new Error('Fan-out execution failed');
   if (store.recent('build', 5).length < 2) throw new Error('Thread store failed');
 
