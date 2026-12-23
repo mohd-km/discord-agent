@@ -66,6 +66,7 @@ section[id] { scroll-margin-top: 112px; }
 /* Companion Surfaces */
 .surfaces-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 18px; }
 .surface-card {
+  --card-accent: var(--accent);
   display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
   padding: 18px; border: 1px solid var(--line); border-radius: 14px; background: #fff;
   text-decoration: none; color: inherit;
@@ -107,9 +108,50 @@ section[id] { scroll-margin-top: 112px; }
 /* Portfolio reading width and aligned tool links */
 .hero .hero-thesis, .hero .hero-note { max-width: 860px; font-size: 17px; line-height: 1.6; }
 .surface-card { display: flex; flex-direction: column; align-items: stretch; }
-.tool-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: auto; }
-.tool-actions a { font: 600 14px/1.5 'Inter', sans-serif; text-underline-offset: 3px; }
 
 .project-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 16px; }
 .project-steps h3 { margin: 0 0 8px; }
 .project-steps p { margin: 0; line-height: 1.6; }
+
+.tool-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 14px;
+}
+
+.tool-actions a {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 8px;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 13.5px;
+  line-height: 1.2;
+  text-decoration: none;
+  border: none;
+}
+
+.tool-actions .mkm-view {
+  justify-content: center;
+  padding: 8px 16px;
+  background: var(--card-accent);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.tool-actions .mkm-gh-link {
+  gap: 6px;
+  padding: 7px 10px;
+  background: transparent;
+  color: #333330;
+  font-weight: 500;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.tool-actions .mkm-gh-link:hover,
+.tool-actions .mkm-gh-link:focus-visible {
+  color: #111111;
+  background: #f4f4f2;
+}
