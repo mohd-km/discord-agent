@@ -19,7 +19,7 @@ section[id] { scroll-margin-top: 112px; }
 .eyebrow { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
 .hero { padding: 52px 0 44px; background: linear-gradient(180deg, #fafaf9 0%, #ffffff 100%); }
 .hero-title { font-family: 'Caudex', Georgia, serif; font-size: clamp(32px, 4.4vw, 46px); line-height: 1.12; letter-spacing: -0.02em; margin: 0 0 16px; color: var(--ink); }
-.hero-thesis { font-size: 17px; line-height: 1.62; color: #333330; max-width: 760px; margin: 0 0 22px; }
+.hero-thesis { font-size: 16px; line-height: 1.65; color: #333330; max-width: 760px; margin: 0 0 22px; }
 .hero-note { font-size: 14.5px; color: var(--muted); max-width: 760px; margin: 0 0 24px; padding: 14px 16px; background: #fff; border: 1px solid var(--line); border-radius: 12px; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
 .btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 20px; border-radius: 999px; font-weight: 600; font-size: 14px; text-decoration: none; cursor: pointer; border: 1px solid transparent; }
@@ -73,7 +73,7 @@ section[id] { scroll-margin-top: 112px; }
 }
 .surface-card:hover { border-color: var(--ink); }
 .surface-card h3 { font-family: 'Caudex', Georgia, serif; font-size: 18px; margin: 0 0 4px; }
-.surface-card p { margin: 0; font-size: 13.5px; color: var(--muted); }
+.surface-card p { margin: 0; font-size: 15px; color: var(--muted); }
 .surface-link { font-size: 13px; font-weight: 600; color: var(--accent); }
 
 /* Bottom Open-Source CTA */
@@ -106,7 +106,7 @@ section[id] { scroll-margin-top: 112px; }
 }
 
 /* Portfolio reading width and aligned tool links */
-.hero .hero-thesis, .hero .hero-note { max-width: 860px; font-size: 17px; line-height: 1.6; }
+.hero .hero-thesis, .hero .hero-note { max-width: 860px; }
 .surface-card { display: flex; flex-direction: column; align-items: stretch; }
 
 .project-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 16px; }
