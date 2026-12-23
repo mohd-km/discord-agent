@@ -69,7 +69,8 @@
       <div class="container">
         <div class="eyebrow">PROJECT CONVERSATIONS</div>
         <h1 class="hero-title">Discord Agent Desk</h1>
-        <p class="hero-thesis">Give each project its own Discord room. Ask for research, follow a software update or bring two assistants into the same conversation. Each room keeps its own history so you can pick up where you left off.</p>
+        <p class="hero-thesis">Discord Agent Desk connects project channels in Discord to an assistant. Each channel keeps its own conversation history, so a question about a software change stays with the earlier discussion of that project. A research conversation can continue separately in another channel.</p>
+        <p class="hero-thesis">The assistant posts progress and a short result in the channel where the request started. When the work produces a longer report or a chart, the conversation can point back to the full result in the corresponding app.</p>
 
         <div class="hero-actions">
           <a href="#prototype" class="btn btn-primary">Try the interactive Discord desk</a>
@@ -160,9 +161,13 @@
     <section id="app-bridges" class="section section-bordered">
       <div class="container">
         <div class="section-head">
-          <div class="eyebrow">PRIVATE APP INTERCONNECTION</div>
-          <h2 class="section-title">How Discord department channels bridge to private apps</h2>
-          <p class="section-sub">Chat is great for triggering work and reviewing short updates, while structured web apps are better for reading reports, charts, and tables. Every Discord department channel maps 1-to-1 to its dedicated private web app.</p>
+          <div class="eyebrow">HOW IT WORKS</div>
+          <h2 class="section-title">From a channel message to a project update</h2>
+        </div>
+        <div class="project-steps">
+          <article class="arch-card"><h3>Find the project</h3><p>The channel tells the assistant which project the message belongs to. A follow-up about a test result can refer to the earlier build discussion in that room.</p></article>
+          <article class="arch-card"><h3>Keep the conversation together</h3><p>The assistant posts updates in the same channel as the request. Someone returning later can read the original question alongside the result.</p></article>
+          <article class="arch-card"><h3>Open the full result</h3><p>A short reply fits in chat. For a table or a detailed report, the linked app gives the reader room to inspect the figures and compare them.</p></article>
         </div>
 
         <div class="arch-card">
