@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="../icon.svg?v=3" />
+  <title>Discord Agent Desk Prototype</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caudex:wght@700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="desk-shell">
+    <aside class="sidebar" aria-label="Department channels">
+      <div class="server-head">
+        <span class="server-name">Agent Desk</span>
+        <span class="owner-pill">Owner Locked</span>
+      </div>
+      <div class="cat-label">GENERAL</div>
+      <div id="cmd-list" class="chan-list"></div>
+      <div class="cat-label">DEPARTMENTS (5)</div>
+      <div id="dept-list" class="chan-list"></div>
+      <div class="cat-label">PROJECTS</div>
+      <div id="proj-list" class="chan-list"></div>
+      <div class="sidebar-foot">
+        <div class="foot-label">Two-Way Persona Standard</div>
+        <div class="foot-sub">Updates shared with Memory Hub</div>
+      </div>
+    </aside>
+
+    <section class="chat-main">
+      <header class="chan-header">
+        <div class="chan-title-wrap">
+          <span class="chan-hash">#</span>
+          <strong id="active-name">memory</strong>
+          <span id="active-topic" class="chan-topic"></span>
+        </div>
+        <div class="chan-badges">
+          <span id="pref-badge" class="pref-badge">claude · fast</span>
+          <a id="bridge-link" class="bridge-pill" href="#" target="_blank" rel="noopener">Private App</a>
+        </div>
+      </header>
+
+      <div id="charter-bar" class="charter-bar"></div>
+      <div id="messages" class="messages" aria-live="polite"></div>
+
+      <div class="quick-bar">
+        <button class="q-chip" data-cmd="@research @build handoff caching audit (3-hop cap)">@research @build handoff</button>
+        <button class="q-chip" data-cmd="reply: continue the previous thread and mirror silently">Reply continuity</button>
+        <button class="q-chip" data-cmd="/engine codex">/engine codex</button>
+        <button class="q-chip" data-cmd="/tier think">/tier think</button>
+        <button class="q-chip" data-cmd="/resume">/resume</button>
+      </div>
+
+      <form id="msg-form" class="msg-form">
+        <input id="msg-input" type="text" placeholder="Message #general or run /engine, /tier, /resume, /stop..." autocomplete="off" />
+        <button type="submit" class="send-btn">Send</button>
+      </form>
+    </section>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

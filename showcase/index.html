@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="/icon.svg?v=3" />
+  <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png?v=3" />
+  <link rel="icon" href="/favicon.ico?v=3" sizes="any" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3" />
+  <title>Discord Agent Desk | Mohammed KM</title>
+  <meta name="description" content="Give each project its own Discord room. Ask for research, follow a software update or bring two assistants into the same conversation. Each room keeps its own history so you can pick up where you left off." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caudex:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/mkm-topbar.css" />
+  <link rel="stylesheet" href="/mkm-typography.css" />
+  <link rel="stylesheet" href="/styles.css" />
+  <style>
+    .cmp-table { width: 100%; border-collapse: collapse; margin-top: 20px; background: #fff; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; font-size: 14px; }
+    .cmp-table th, .cmp-table td { padding: 13px 16px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+    .cmp-table th { background: var(--surface); font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+    .cmp-table tr:last-child td { border-bottom: 0; }
+    .arch-card { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 20px; margin-top: 20px; overflow-x: auto; }
+    .bridge-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin-top: 18px; }
+    .bridge-card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px; text-decoration: none; color: inherit; display: flex; flex-direction: column; gap: 5px; }
+    .bridge-card:hover { border-color: var(--ink); }
+    .bridge-chan { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; font-weight: 700; }
+    .bridge-card strong { font-family: 'Caudex', Georgia, serif; font-size: 16px; }
+    .bridge-card p { margin: 0; font-size: 12.5px; color: var(--muted); }
+    @media (max-width: 900px) { .bridge-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 640px) {
+      .bridge-grid { grid-template-columns: 1fr; }
+      .cmp-table { font-size: 12.5px; table-layout: fixed; }
+      .cmp-table th, .cmp-table td { padding: 10px 8px; overflow-wrap: anywhere; }
+    }
+  </style>
+</head>
+<body>
+  <header class="mkm-topbar">
+    <div class="mkm-topbar-inner">
+      <div class="mkm-brand">
+        <span class="mkm-brand-mark" aria-hidden="true">
+          <img src="/icon.svg?v=3" alt="" width="24" height="24" />
+        </span>
+        <span class="mkm-brand-name">Discord Agent Desk</span>
+      </div>
+      <a class="mkm-topbar-projects" href="https://www.mohammed-km.in/projects" aria-label="View all projects">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="4.5" height="4.5" rx="1"/><rect x="9.5" y="2" width="4.5" height="4.5" rx="1"/><rect x="2" y="9.5" width="4.5" height="4.5" rx="1"/><rect x="9.5" y="9.5" width="4.5" height="4.5" rx="1"/></svg>
+        <span>Projects</span>
+      </a>
+    </div>
+    <nav class="mkm-secnav" aria-label="Page sections">
+      <div class="mkm-secnav-inner">
+        <div class="mkm-secnav-track" id="mkm-secnav-track">
+          <span class="mkm-secnav-slider" id="mkm-secnav-slider" aria-hidden="true"></span>
+          <a class="mkm-secnav-link is-active" href="#overview" aria-current="location">Overview</a>
+          <a class="mkm-secnav-link" href="#prototype">Interactive Prototype</a>
+          <a class="mkm-secnav-link" href="#why-discord">Discord vs Telegram</a>
+          <a class="mkm-secnav-link" href="#app-bridges">App Bridges</a>
+          <a class="mkm-secnav-link" href="#surfaces">Connected Tools</a>
+          <a class="mkm-secnav-link" href="#open-source">Open-Source Repository</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section id="overview" class="hero">
+      <div class="container">
+        <div class="eyebrow">PROJECT CONVERSATIONS</div>
+        <h1 class="hero-title">Discord Agent Desk</h1>
+        <p class="hero-thesis">Give each project its own Discord room. Ask for research, follow a software update or bring two assistants into the same conversation. Each room keeps its own history so you can pick up where you left off.</p>
+
+        <div class="hero-actions">
+          <a href="#prototype" class="btn btn-primary">Try the interactive Discord desk</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="prototype" class="section section-bordered">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">LIVE IN-BROWSER PROTOTYPE</div>
+          <h2 class="section-title">Try a project conversation</h2>
+          <p class="section-sub">Choose a room and send a sample request. Mention two assistants to see how they share the work, then reply to a message to continue the discussion.</p>
+        </div>
+
+        <div class="device-frame">
+          <div class="device-bar">
+            <div class="device-dots"><span></span><span></span><span></span></div>
+            <div class="device-url">discord-agent &middot; multi-channel department desk</div>
+            <div class="device-url">Node.js · 0 deps</div>
+          </div>
+          <iframe class="device-iframe" src="/app/index.html" title="Discord Agent Desk interactive prototype"></iframe>
+        </div>
+
+        <div class="try-strip">
+          <div class="try-card">
+            <strong>1. Test @mention specialist handoff</strong>
+            <p>Click "@build @research handoff" to see active-agent gating, a 3-hop handoff cap, and coordinator synthesis in the room.</p>
+          </div>
+          <div class="try-card">
+            <strong>2. Test Reply continuity &amp; slash controls</strong>
+            <p>Click "Reply continuity" to carry prior thread context forward, or run <code>/engine codex</code> and <code>/tier think</code> per room.</p>
+          </div>
+          <div class="try-card">
+            <strong>3. Inspect silent app mirroring</strong>
+            <p>Switch rooms to see how updates mirror silently to Memory Hub and companion web apps without noisy completion pings.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="why-discord" class="section section-bordered">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">MULTI-CHANNEL EFFICIENCY &middot; ROOM ARCHITECTURE</div>
+          <h2 class="section-title">Why Discord for project rooms vs standalone Telegram</h2>
+          <p class="section-sub">Use Telegram for quick requests and Discord to keep several projects separate.</p>
+        </div>
+
+        <table class="cmp-table">
+          <thead>
+            <tr>
+              <th>Dimension</th>
+              <th>Telegram Agent (Standalone Bot)</th>
+              <th>Discord Agent Desk (Project Rooms)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Best role</strong></td>
+              <td>Lightweight single-owner mobile bot with allowlist auth and standalone inline approvals.</td>
+              <td>Structured multi-room workspace for parallel project threads and specialist handoffs.</td>
+            </tr>
+            <tr>
+              <td><strong>Context isolation</strong></td>
+              <td>Single linear chat feed for one owner.</td>
+              <td>Isolated per-project room and thread history with Reply continuity per room.</td>
+            </tr>
+            <tr>
+              <td><strong>Personas &amp; handoffs</strong></td>
+              <td>One single-owner bot identity.</td>
+              <td>Mention an assistant to bring it into a discussion.</td>
+            </tr>
+            <tr>
+              <td><strong>Multi-domain work</strong></td>
+              <td>One command at a time in the main thread.</td>
+              <td>Each project has its own conversation and can call on several assistants.</td>
+            </tr>
+            <tr>
+              <td><strong>Two-way dialogue &amp; mirroring</strong></td>
+              <td colspan="2">Replies stay in the conversation. You can also review updates in Memory Hub.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="app-bridges" class="section section-bordered">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">PRIVATE APP INTERCONNECTION</div>
+          <h2 class="section-title">How Discord department channels bridge to private apps</h2>
+          <p class="section-sub">Chat is great for triggering work and reviewing short updates, while structured web apps are better for reading reports, charts, and tables. Every Discord department channel maps 1-to-1 to its dedicated private web app.</p>
+        </div>
+
+        <div class="arch-card">
+          <svg viewBox="0 0 960 220" width="100%" height="220" role="img" aria-label="Discord, Telegram, and Private Apps distributed architecture">
+            <rect x="16" y="28" width="190" height="66" rx="12" fill="#fafaf9" stroke="#111" stroke-width="1.5"/>
+            <text x="111" y="55" text-anchor="middle" font-size="13" font-weight="700" fill="#111">Inbound Email Agent</text>
+            <text x="111" y="75" text-anchor="middle" font-size="11" fill="#555">Verified mail &rarr; Discord</text>
+
+            <rect x="16" y="126" width="190" height="66" rx="12" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+            <text x="111" y="153" text-anchor="middle" font-size="13" font-weight="700" fill="#1d4ed8">Discord Agent Desk</text>
+            <text x="111" y="173" text-anchor="middle" font-size="11" fill="#334155">Isolated project rooms</text>
+
+            <line x1="206" y1="61" x2="296" y2="106" stroke="#111" stroke-width="1.5"/>
+            <line x1="206" y1="159" x2="296" y2="114" stroke="#1d4ed8" stroke-width="1.5"/>
+
+            <rect x="296" y="68" width="210" height="84" rx="14" fill="#111"/>
+            <text x="401" y="102" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">Digital Brain Architecture</text>
+            <text x="401" y="122" text-anchor="middle" font-size="11" fill="#d4d4d8">Memory Hub · Updates</text>
+            <text x="401" y="138" text-anchor="middle" font-size="11" fill="#d4d4d8">Intent Router · Approvals</text>
+
+            <line x1="506" y1="110" x2="590" y2="30" stroke="#1d4ed8" stroke-width="1.5"/>
+            <line x1="506" y1="110" x2="590" y2="70" stroke="#047857" stroke-width="1.5"/>
+            <line x1="506" y1="110" x2="590" y2="110" stroke="#111" stroke-width="1.5"/>
+            <line x1="506" y1="110" x2="590" y2="150" stroke="#b45309" stroke-width="1.5"/>
+            <line x1="506" y1="110" x2="590" y2="190" stroke="#0f766e" stroke-width="1.5"/>
+
+            <rect x="590" y="14" width="350" height="32" rx="8" fill="#eff6ff" stroke="#bfdbfe"/>
+            <text x="606" y="34" font-size="12" font-weight="600" fill="#1d4ed8">#research &rarr; Research App (cited briefs &amp; reading)</text>
+
+            <rect x="590" y="54" width="350" height="32" rx="8" fill="#ecfdf5" stroke="#a7f3d0"/>
+            <text x="606" y="74" font-size="12" font-weight="600" fill="#047857">#build &rarr; Build App (specs, tests &amp; deploys)</text>
+
+            <rect x="590" y="94" width="350" height="32" rx="8" fill="#f4f4f2" stroke="#d4d4d0"/>
+            <text x="606" y="114" font-size="12" font-weight="600" fill="#111">#network &rarr; Network App (contacts &amp; intros)</text>
+
+            <rect x="590" y="134" width="350" height="32" rx="8" fill="#fffbeb" stroke="#fde68a"/>
+            <text x="606" y="154" font-size="12" font-weight="600" fill="#b45309">#operations &rarr; Operations App (finance &amp; bills)</text>
+
+            <rect x="590" y="174" width="350" height="32" rx="8" fill="#f0fdfa" stroke="#99f6e4"/>
+            <text x="606" y="194" font-size="12" font-weight="600" fill="#0f766e">#health &rarr; Health App (workouts, diet &amp; sleep)</text>
+          </svg>
+        </div>
+
+        <div class="bridge-grid">
+          <a class="bridge-card" href="https://desk.mohammed-km.in/">
+            <span class="bridge-chan" style="color:#1d4ed8">#research</span>
+            <strong>Research App</strong>
+            <p>Long-form briefs, inline charts, and cited follow-ups.</p>
+          </a>
+          <a class="bridge-card" href="https://builder.mohammed-km.in/">
+            <span class="bridge-chan" style="color:#047857">#build</span>
+            <strong>Build App</strong>
+            <p>Written specs, approval handoffs, and verified deploys.</p>
+          </a>
+          <a class="bridge-card" href="https://people.mohammed-km.in/">
+            <span class="bridge-chan" style="color:#111111">#network</span>
+            <strong>Network App</strong>
+            <p>Relationship circles, meeting notes, and warm paths.</p>
+          </a>
+          <a class="bridge-card" href="https://finance.mohammed-km.in/">
+            <span class="bridge-chan" style="color:#b45309">#operations</span>
+            <strong>Operations App</strong>
+            <p>Email-ingested finance ledger, bills, and 6-month stats.</p>
+          </a>
+          <a class="bridge-card" href="https://fitness.mohammed-km.in/">
+            <span class="bridge-chan" style="color:#0f766e">#health</span>
+            <strong>Health App</strong>
+            <p>Workouts, nutrition check-ins, and 6-week trends.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="surfaces" class="section section-bordered">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">RELATED PROJECTS</div>
+          <h2 class="section-title">Connected Tools</h2>
+          <p class="section-sub">Try a demo or open the source code for each tool.</p>
+        </div>
+        <div class="surfaces-grid">
+          <article class="surface-card">
+            <div><h3>Agent Council</h3><p>Compare advice from several assistants before making a decision.</p></div>
+            <div class="tool-actions"><a href="https://council.mohammed-km.in/">View</a> <a href="https://github.com/mohd-km/agent-council">GitHub</a></div>
+          </article>
+          <article class="surface-card">
+            <div><h3>Digital Brain Architecture</h3><p>See how notes, tasks and conversations stay connected across devices.</p></div>
+            <div class="tool-actions"><a href="https://brain.mohammed-km.in/">View</a> <a href="https://github.com/mohd-km?tab=repositories&amp;type=public">GitHub</a></div>
+          </article>
+          <article class="surface-card">
+            <div><h3>Personal Agent Memory Hub</h3><p>Review tasks, open project files and approve requests in one place.</p></div>
+            <div class="tool-actions"><a href="https://hub.mohammed-km.in/">View</a> <a href="https://github.com/mohd-km/memory-hub">GitHub</a></div>
+          </article>
+          <article class="surface-card">
+            <div><h3>Multi-Node Agent Engine</h3><p>Share work across computers and track the cost of each task.</p></div>
+            <div class="tool-actions"><a href="https://engine.mohammed-km.in/">View</a> <a href="https://github.com/mohd-km/agent-engine">GitHub</a></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="open-source" class="section section-bordered">
+      <div class="container">
+        <div class="os-box">
+          <div class="os-copy">
+            <div class="eyebrow">MIT LICENSE &middot; ZERO DEPENDENCIES</div>
+            <h2>Open-Source Repository</h2>
+            <p>Download the code and follow the setup guide to run your own copy.</p>
+            <div class="clone-row">
+              <span id="clone-cmd">git clone https://github.com/mohd-km/discord-agent.git</span>
+              <button id="copy-clone" class="copy-btn" type="button">Copy</button>
+            </div>
+          </div>
+          <div>
+            <a class="btn btn-primary" href="https://github.com/mohd-km/discord-agent" target="_blank" rel="noopener">View Open-Source Code on GitHub</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">Discord Agent Desk &middot; Built by Mohammed KM &middot; Interactive browser demo using fictional sample channels.</div>
+  </footer>
+
+  <script src="/showcase.js"></script>
+<script>
+    document.querySelectorAll('.mkm-secnav a[href^="#"], .hero-actions a[href^="#"]').forEach(link => {
+      link.addEventListener('click', event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button) return;
+        const section = document.getElementById(link.hash.slice(1));
+        if (!section) return;
+        event.preventDefault();
+        if (location.hash) history.replaceState(history.state, '', location.pathname + location.search);
+        section.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+      });
+    });
+  </script>
+</body>
+</html>
