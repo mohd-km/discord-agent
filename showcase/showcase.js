@@ -47,6 +47,10 @@
       setActive(current);
     };
     document.addEventListener('scrollend', syncAtRest);
+    const atBottom = () => scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+    document.addEventListener('scroll', () => {
+      if (atBottom()) syncAtRest();
+    }, { passive: true });
     let lockUntil = 0;
     links.forEach((l) => {
       l.addEventListener('click', () => {
@@ -58,6 +62,7 @@
     if ('IntersectionObserver' in window) {
       const obs = new IntersectionObserver(
         (entries) => {
+          if (atBottom()) return syncAtRest();
           if (Date.now() < lockUntil) return;
           const visible = entries
             .filter((e) => e.isIntersecting)
