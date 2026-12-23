@@ -8,13 +8,13 @@
   <link rel="icon" href="/favicon.ico?v=3" sizes="any" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3" />
   <title>Discord Agent Desk | Mohammed KM</title>
-  <meta name="description" content="Give each project its own Discord room. Ask for research, follow a software update or bring two assistants into the same conversation. Each room keeps its own history so you can pick up where you left off." />
+  <meta name="description" content="Give each project its own Discord history and assistant settings. Bring two specialists into a conversation and follow the result back to its source." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Caudex:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/mkm-topbar.css?v=20261223-m2" />
-  <link rel="stylesheet" href="/mkm-typography.css?v=20261223-m2" />
-  <link rel="stylesheet" href="/styles.css?v=20261223-m2" />
+  <link rel="stylesheet" href="/mkm-topbar.css?v=20261223-lg1" />
+  <link rel="stylesheet" href="/mkm-typography.css?v=20261223-lg1" />
+  <link rel="stylesheet" href="/styles.css?v=20261223-lg1" />
   <style>
     .cmp-table { width: 100%; border-collapse: collapse; margin-top: 20px; background: #fff; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; font-size: 14px; }
     .cmp-table th, .cmp-table td { padding: 13px 16px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
@@ -69,8 +69,8 @@
       <div class="container">
         <div class="eyebrow">PROJECT CONVERSATIONS</div>
         <h1 class="hero-title">Discord Agent Desk</h1>
-        <p class="hero-thesis">Discord Agent Desk connects project channels in Discord to an assistant. Each channel keeps its own conversation history, so a question about a software change stays with the earlier discussion of that project. A research conversation can continue separately in another channel.</p>
-        <p class="hero-thesis">The assistant posts progress and a short result in the channel where the request started. When the work produces a longer report or a chart, the conversation can point back to the full result in the corresponding app.</p>
+        <p class="hero-thesis">I use a separate Discord channel for each project. Each room keeps its own history and default assistant settings. A reply can point back to the exact exchange that prompted a question, even after the discussion has moved on.</p>
+        <p class="hero-thesis">For a decision that spans research and software, I can bring both specialists into the conversation. The demo shows how they pass work between them and return one answer to the room. A linked report can carry the full table and sources.</p>
 
         <div class="hero-actions">
           <a href="#prototype" class="btn btn-primary">Try the interactive Discord desk</a>
@@ -83,7 +83,7 @@
         <div class="section-head">
           <div class="eyebrow">LIVE IN-BROWSER PROTOTYPE</div>
           <h2 class="section-title">Try a project conversation</h2>
-          <p class="section-sub">Choose a room and send a sample request. Mention two assistants to see how they share the work, then reply to a message to continue the discussion.</p>
+          <p class="section-sub">Ask the research and software assistants to work together. The demo limits the exchange to three handoffs before one assistant combines the findings. Reply to an earlier message and see which details carry forward.</p>
         </div>
 
         <div class="device-frame">
@@ -97,16 +97,16 @@
 
         <div class="try-strip">
           <div class="try-card">
-            <strong>1. Test @mention specialist handoff</strong>
-            <p>Click "@build @research handoff" to see active-agent gating, a 3-hop handoff cap, and coordinator synthesis in the room.</p>
+            <strong>Work with two specialists</strong>
+            <p>Try the example that mentions both the software and research assistants.</p>
           </div>
           <div class="try-card">
-            <strong>2. Test Reply continuity &amp; slash controls</strong>
-            <p>Click "Reply continuity" to carry prior thread context forward, or run <code>/engine codex</code> and <code>/tier think</code> per room.</p>
+            <strong>Return to an earlier exchange</strong>
+            <p>Try Reply continuity to bring an earlier message into the current request.</p>
           </div>
           <div class="try-card">
-            <strong>3. Inspect silent app mirroring</strong>
-            <p>Switch rooms to see how updates mirror silently to Memory Hub and companion web apps without noisy completion pings.</p>
+            <strong>Switch projects</strong>
+            <p>Switch rooms and compare their histories and assistant settings.</p>
           </div>
         </div>
       </div>
@@ -116,8 +116,8 @@
       <div class="container">
         <div class="section-head">
           <div class="eyebrow">MULTI-CHANNEL EFFICIENCY &middot; ROOM ARCHITECTURE</div>
-          <h2 class="section-title">Why Discord for project rooms vs standalone Telegram</h2>
-          <p class="section-sub">Use Telegram for quick requests and Discord to keep several projects separate.</p>
+          <h2 class="section-title">When to use Discord or Telegram</h2>
+          <p class="section-sub">Telegram puts a private request and its approval buttons in one chat. Discord keeps separate histories and assistant settings for several projects.</p>
         </div>
 
         <table class="cmp-table">
@@ -131,27 +131,27 @@
           <tbody>
             <tr>
               <td><strong>Best role</strong></td>
-              <td>Lightweight single-owner mobile bot with allowlist auth and standalone inline approvals.</td>
-              <td>Structured multi-room workspace for parallel project threads and specialist handoffs.</td>
+              <td>One private chat with approval buttons.</td>
+              <td>Separate rooms for separate projects.</td>
             </tr>
             <tr>
-              <td><strong>Context isolation</strong></td>
-              <td>Single linear chat feed for one owner.</td>
-              <td>Isolated per-project room and thread history with Reply continuity per room.</td>
+              <td><strong>Conversation history</strong></td>
+              <td>One conversation history.</td>
+              <td>Each room keeps its own history and default assistant settings.</td>
             </tr>
             <tr>
-              <td><strong>Personas &amp; handoffs</strong></td>
-              <td>One single-owner bot identity.</td>
+              <td><strong>Who can take part</strong></td>
+              <td>The configured account can use the bot.</td>
               <td>Mention an assistant to bring it into a discussion.</td>
             </tr>
             <tr>
               <td><strong>Multi-domain work</strong></td>
-              <td>One command at a time in the main thread.</td>
+              <td>Send a command or reply to an earlier exchange.</td>
               <td>Each project has its own conversation and can call on several assistants.</td>
             </tr>
             <tr>
-              <td><strong>Two-way dialogue &amp; mirroring</strong></td>
-              <td colspan="2">Replies stay in the conversation. You can also review updates in Memory Hub.</td>
+              <td><strong>Follow-up and updates</strong></td>
+              <td colspan="2">Replies stay in the conversation. Connected workspaces can display selected updates.</td>
             </tr>
           </tbody>
         </table>
@@ -163,11 +163,12 @@
         <div class="section-head">
           <div class="eyebrow">HOW IT WORKS</div>
           <h2 class="section-title">From a channel message to a project update</h2>
+          <p class="section-sub">The room selects the project. A quoted reply identifies the earlier exchange. Progress returns to the original channel, and a connected workspace can display selected updates alongside the underlying report.</p>
         </div>
         <div class="project-steps">
-          <article class="arch-card"><h3>Find the project</h3><p>The channel tells the assistant which project the message belongs to. A follow-up about a test result can refer to the earlier build discussion in that room.</p></article>
-          <article class="arch-card"><h3>Keep the conversation together</h3><p>The assistant posts updates in the same channel as the request. Someone returning later can read the original question alongside the result.</p></article>
-          <article class="arch-card"><h3>Open the full result</h3><p>A short reply fits in chat. For a table or a detailed report, the linked app gives the reader room to inspect the figures and compare them.</p></article>
+          <article class="arch-card"><h3>Find the project</h3><p>The room identifies the project and its default assistant settings.</p></article>
+          <article class="arch-card"><h3>Keep the conversation together</h3><p>A quoted reply identifies which earlier exchange the question refers to.</p></article>
+          <article class="arch-card"><h3>Open the full result</h3><p>A table or detailed report can open in the connected app.</p></article>
         </div>
 
         <div class="arch-card">
@@ -317,18 +318,7 @@
     <div class="container">Discord Agent Desk &middot; Built by Mohammed KM &middot; Interactive browser demo using fictional sample channels.</div>
   </footer>
 
-  <script src="/showcase.js?v=20261223-m2"></script>
-<script>
-    document.querySelectorAll('.mkm-secnav a[href^="#"], .hero-actions a[href^="#"]').forEach(link => {
-      link.addEventListener('click', event => {
-        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button) return;
-        const section = document.getElementById(link.hash.slice(1));
-        if (!section) return;
-        event.preventDefault();
-        if (location.hash) history.replaceState(history.state, '', location.pathname + location.search);
-        section.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
-      });
-    });
-  </script>
+  <script src="/showcase.js?v=20261223-lg1"></script>
+  <script defer src="/section-nav.js?v=20261223-lg1"></script>
 </body>
 </html>
