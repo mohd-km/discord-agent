@@ -1,10 +1,23 @@
 (function () {
   const track = document.getElementById('mkm-secnav-track');
+  const row = track?.closest('.mkm-secnav-inner');
   const slider = document.getElementById('mkm-secnav-slider');
   const links = Array.from(document.querySelectorAll('.mkm-secnav-link[href^="#"]'));
 
   function moveSlider(active) {
     if (!track || !slider || !active) return;
+    if (window.innerWidth <= 640) {
+      const visible = row.getBoundingClientRect();
+      const pill = active.getBoundingClientRect();
+      if (pill.left < visible.left || pill.right > visible.right) {
+        row.scrollTo({
+          left: row.scrollLeft + (pill.left + pill.right - visible.left - visible.right) / 2,
+          behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+        });
+      }
+      return;
+    }
+
     track.classList.add('has-slider');
     slider.style.width = `${active.offsetWidth}px`;
     slider.style.transform = `translate3d(${active.offsetLeft - 4}px, 0, 0)`;
