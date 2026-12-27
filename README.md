@@ -25,6 +25,31 @@ Splitting work into a top-level `#memory` front door (renamed from `#mkm`, prese
 - **4-second burst coalescing:** Merges rapid multi-message bursts from the owner in the same channel into one coherent prompt before invoking the agent.
 - **Auto-routing & parallel `#mention` fan-out:** Messages in `#memory` (preserving `mkm`/`memory`/`orchestrator` aliases) auto-route by department keywords or fan out in parallel across tagged channels.
 - **Offline `--selftest`:** Verifies PNG avatar generation, owner lock, auto-routing, fan-out, slash commands, JSONL thread isolation, and burst coalescing without needing a live Discord token.
+- **Unified I/O channel adapters (`channels.example.json` + `src/io-channels.cjs`):** Defines active, inbound-only, disabled, and retired channels in one registry with fail-closed validation, sender verification, message chunking, and formatting rules.
+- **Zero-token cross-channel approval clearing (`ApprovalClearingBus`):** Tracks pending approval cards across surfaces (such as Discord and a web console). Once you act on a card from another surface, the bus marks it settled locally and clears stale Discord cards and sidecar files with zero model calls.
+
+## Unified channel adapter & approval clearing
+
+Copy `channels.example.json` to configure which channels are active, disabled, or retired. Every channel follows the same inbound normalization, outbound formatting, and card-clearing contract:
+
+```js
+const { loadChannelRegistry, normalizeInbound, formatOutbound, ApprovalClearingBus } = require('./src/io-channels.cjs');
+
+const registry = loadChannelRegistry('./channels.example.json');
+const inbound = normalizeInbound(registry, 'discord', { subchannel: 'ops', sender_id: 'owner-1', text: 'status' }, { ownerId: 'owner-1' });
+const outbound = formatOutbound(registry, 'discord', { text: 'Build ready. Pass rate 98.6%.' });
+
+const bus = new ApprovalClearingBus({ registry, ledgerPath: './data/waiting-refs.json', approvalsDir: './data/approvals' });
+bus.registerPendingCard({ itemId: 'card_42', channel: 'discord', ref: { channel_id: '100', message_id: '200' } });
+await bus.clearPendingCard({
+  itemId: 'card_42',
+  sourceChannel: 'web_app',
+  decision: 'approved',
+  onDeleteCard: async ({ channel_id, message_id }) => ({ ok: true }),
+});
+```
+
+Retired channels fail closed for inbound messages and point callers to their replacement channel (`shim_to: "discord"`). Dry runs (`dryRun: true`) return the exact clearing receipt without deleting sidecar files or invoking delete callbacks.
 
 ## Quick start
 

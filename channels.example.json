@@ -1,0 +1,157 @@
+{
+  "schema": "io-channels-v1",
+  "version": "1.0.0",
+  "description": "Unified registry of input and output channels. Adding, disabling, or retiring a channel requires editing one entry here and its adapter.",
+  "lifecycle_contract": {
+    "inbound": "normalizeInbound(channelDef, rawEvent, ctx) -> io-inbound-v1",
+    "outbound": "formatOutbound(channelDef, payload, opts) -> io-outbound-v1",
+    "waiting_sync": "clearPendingCard(ref, ctx) -> io-clear-receipt-v1",
+    "health": "checkHealth(channelDef, ctx) -> io-health-v1"
+  },
+  "channels": {
+    "discord": {
+      "id": "discord",
+      "name": "Discord",
+      "surface_tag": "chat_workspace",
+      "status": "active",
+      "enabled": true,
+      "direction": "bidirectional",
+      "capabilities": {
+        "inbound_text": true,
+        "outbound_text": true,
+        "approval_cards": true,
+        "supports_card_clear": true,
+        "supports_threads": true
+      },
+      "verification": {
+        "method": "owner_id",
+        "requires_owner": true
+      },
+      "formatting": {
+        "allow_emojis": false,
+        "max_length": 2000,
+        "round_decimals": true
+      },
+      "routing": {
+        "default_reply_channel": "discord",
+        "default_reply_subchannel": "general",
+        "aliases": {
+          "ops": "operations",
+          "note": "notes",
+          "alert": "alerts"
+        }
+      }
+    },
+    "web_app": {
+      "id": "web_app",
+      "name": "Web App",
+      "surface_tag": "web_console",
+      "status": "active",
+      "enabled": true,
+      "direction": "bidirectional",
+      "capabilities": {
+        "inbound_text": true,
+        "outbound_text": true,
+        "approval_cards": true,
+        "supports_card_clear": true,
+        "supports_threads": true
+      },
+      "verification": {
+        "method": "session_auth",
+        "requires_owner": true
+      },
+      "formatting": {
+        "allow_emojis": false,
+        "max_length": 16000,
+        "round_decimals": false
+      },
+      "routing": {
+        "default_reply_channel": "web_app"
+      }
+    },
+    "email_intake": {
+      "id": "email_intake",
+      "name": "Email Intake",
+      "surface_tag": "email_intake",
+      "status": "active",
+      "enabled": true,
+      "direction": "inbound",
+      "capabilities": {
+        "inbound_text": true,
+        "outbound_text": false,
+        "approval_cards": false,
+        "supports_card_clear": false,
+        "supports_threads": true
+      },
+      "verification": {
+        "method": "dmarc_sender",
+        "requires_owner": true
+      },
+      "formatting": {
+        "allow_emojis": false,
+        "max_length": 3500,
+        "round_decimals": true
+      },
+      "routing": {
+        "default_reply_channel": "discord",
+        "default_reply_subchannel": "general"
+      }
+    },
+    "messaging_channel": {
+      "id": "messaging_channel",
+      "name": "Messaging App",
+      "surface_tag": "messaging",
+      "status": "planned",
+      "enabled": false,
+      "direction": "bidirectional",
+      "capabilities": {
+        "inbound_text": true,
+        "outbound_text": true,
+        "approval_cards": false,
+        "supports_card_clear": false,
+        "supports_threads": true
+      },
+      "verification": {
+        "method": "sender_id",
+        "requires_owner": true
+      },
+      "formatting": {
+        "allow_emojis": false,
+        "max_length": 4096,
+        "round_decimals": true
+      },
+      "routing": {
+        "default_reply_channel": "messaging_channel"
+      }
+    },
+    "legacy_bot": {
+      "id": "legacy_bot",
+      "name": "Legacy Bot (Retired)",
+      "surface_tag": "retired_shim",
+      "status": "retired",
+      "enabled": false,
+      "direction": "bidirectional",
+      "shim_to": "discord",
+      "capabilities": {
+        "inbound_text": false,
+        "outbound_text": false,
+        "approval_cards": false,
+        "supports_card_clear": true,
+        "supports_threads": false
+      },
+      "verification": {
+        "method": "retired",
+        "requires_owner": true
+      },
+      "formatting": {
+        "allow_emojis": false,
+        "max_length": 4096,
+        "round_decimals": true
+      },
+      "routing": {
+        "default_reply_channel": "discord",
+        "default_reply_subchannel": "general"
+      }
+    }
+  }
+}
