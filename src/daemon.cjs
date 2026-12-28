@@ -457,8 +457,28 @@ async function startGateway() {
   });
 }
 
+function printUsage() {
+  console.log([
+    'Usage: node src/daemon.cjs [options]',
+    '',
+    'Options:',
+    '  -h, --help                         Show this help message and exit',
+    '  --sync-once                        Provision channels, charters, and webhooks once',
+    '  --selftest                         Run the offline self-test suite',
+    '  --mirror <fn> <project> <content>  Mirror a message into a project room',
+    '',
+    'Environment:',
+    '  DISCORD_BOT_TOKEN, DISCORD_GUILD_ID, DISCORD_OWNER_ID (required for live/sync modes)',
+    '  DISCORD_DATA_DIR (default: ./data), DISCORD_CONFIG (default: ./departments.json)',
+  ].join('\n'));
+}
+
 if (require.main === module) {
   const args = process.argv.slice(2);
+  if (args.includes('--help') || args.includes('-h')) {
+    printUsage();
+    process.exit(0);
+  }
   if (args[0] === '--mirror') {
     mirrorProject(args[1], args[2], args.slice(3).join(' '))
       .then(result => console.log(JSON.stringify(result)))
