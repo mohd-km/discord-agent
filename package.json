@@ -20,6 +20,10 @@
     "multi-channel",
     "webhook-personas",
     "zero-dependency",
-    "nodejs"
+    "nodejs",
+    "task-sync",
+    "approval-clearing",
+    "project-rooms",
+    "zero-token"
   ]
 }
