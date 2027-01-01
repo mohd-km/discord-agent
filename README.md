@@ -116,7 +116,70 @@ The CLI and daemon share the same channel cache and `DISCORD_DATA_DIR`. If Disco
 
 - To send Discord turns through [Input Engine](https://github.com/mohd-km/input-engine), set `AGENT_RUNNER=input-engine`, point `INPUT_ENGINE_URL` to its `/api/chat` endpoint, and match `INPUT_ENGINE_API_TOKEN` when the endpoint requires it. Input Engine chooses its configured backend. Discord continues to own channel routing, project history and specialist handoffs. Add a link to a department’s `charter` only if you want that link pinned in its Discord channel.
 
-- [Memory Hub](https://github.com/mohd-km/memory-hub) can mirror selected job progress by calling `node src/daemon.cjs --mirror build sample "$summary"` from its trusted task hook. From a Discord-side runner, use `hub-track context-handoff cli "<context-id>" "<instruction>"` to open an authorized continuation.
+- [Memory Hub](https://github.com/mohd-km/memory-hub) can mirror selected task progress by calling `node src/daemon.cjs --mirror build sample "$summary"` from its trusted task hook. From a Discord-side runner, use `hub-track context-handoff cli "<context-id>" "<instruction>"` to open an authorized continuation.
 - Use [Agent Engine](https://github.com/mohd-km/agent-engine) as a runner via `AGENT_RUNNER=cli`. Point `AGENT_CLI_ENGINE` at a local executable script whose body is `exec agent-mesh run -- "$1"`.
 - [Inbound Email Agent](https://github.com/mohd-km/inbound-email-agent) can use the same `--mirror` command as its `createIntake({ resultSink })` hook. Pass an explicitly selected result summary as the final argument.
 - A [People Network](https://github.com/mohd-km/people-network) host can mirror a selected meeting-prep or warm-path update with `node src/daemon.cjs --mirror network sample "$summary"` after enabling `sample` for the network function. Keep contact records inside the source app.
+
+## Project-first rooms
+
+Define your workspace once and derive the rooms from it, so Discord never drifts from the projects you actually run. `src/workspace.cjs` takes a workspace (projects, each with the functions it uses), validates slugs, blocks reserved names such as `council`, and returns the `projects` array that `ProjectRooms` already understands.
+
+```js
+const { buildProjectFirstLayout, toProjectRoomConfig, mirrorTargets } = require('./src/workspace.cjs');
+
+const layout = buildProjectFirstLayout(
+  { projects: [{ slug: 'bridge', functions: ['build', 'research'] }] },
+  { functions: ['build', 'research', 'operations', 'network', 'health'] },
+);
+const projects = toProjectRoomConfig(layout);      // paste into departments.json
+const rooms = mirrorTargets(layout, 'bridge');     // rooms that should receive a mirrored update
+```
+
+## Three lists: tasks, ideas, notes
+
+`src/tasks-sync.cjs` keeps three lists, each item optionally tagged with a project slug. Two boards (this one and any store that exports the same `task-board-v1` snapshot) merge in both directions, newest write wins, and deletes travel as tombstones. `TaskBoard.parity(a, b)` tells you whether two boards agree.
+
+Typed messages go straight to a list with no model call: `task: renew the domain`, `idea @bridge: cache the avatars`, `note - call back at 5`.
+
+## Unified send gate and zero-token actions
+
+`src/io-gate.cjs` adds four things on top of the channel registry:
+
+- `createSendGate({ registry, adapters })`: one checkpoint for every outbound message. Unknown, disabled and retired channels fail closed. Formatting rules apply, long text is chunked in order, and an identical message inside the dedupe window is dropped.
+- `ioRegisterWaiting(bus, { itemId, channel, ref })`: record a pending approval card.
+- `ioClearWaiting(bus, { itemId, sourceChannel, decision, onDeleteCard })`: settle the card from any surface and clear stale copies elsewhere. The receipt always reports `tokens_used: 0`.
+- `createActionShortCircuit({ board, actions })`: resolves typed list entries and registered verbs (`do: ping now`) before the runner is called. Anything else falls through to the normal agent, so nothing is lost.
+
+The desk uses the short-circuit automatically. Set `DISCORD_ZERO_TOKEN_ACTIONS=0` to turn it off.
+
+## Configuration
+
+| Variable | Default | Purpose |
+| --- | --- | --- |
+| `DISCORD_BOT_TOKEN` | none | Bot token. Required for live mode only. Tests and `--selftest` run without it. |
+| `DISCORD_GUILD_ID` | none | Your private server ID. |
+| `DISCORD_OWNER_ID` | none | The only user the bot answers. Everyone else is ignored. |
+| `DISCORD_CONFIG` | `departments.json` | Path to your own department and project config. |
+| `DISCORD_DATA_DIR` | `./data` | Threads, project history, the task board and the approval ledger live here. |
+| `DISCORD_BURST_MS` | 4000 | Window for merging rapid messages into one prompt. |
+| `DISCORD_ZERO_TOKEN_ACTIONS` | on | Set to 0 to send every message to the runner. |
+| `AGENT_RUNNER` | `cli` | `cli`, `webhook`, `openai`, `input-engine` or `mock`. |
+| `AGENT_CLI_ENGINE` | `claude` | Engine name for the CLI runner. |
+| `AGENT_DEFAULT_TIER` | `fast` | `fast` or `think`. |
+| `INPUT_ENGINE_URL`, `INPUT_ENGINE_API_TOKEN` | none | Only when `AGENT_RUNNER=input-engine`. |
+
+Copy `.env.example` to `.env`, copy `departments.example.json` to `departments.json`, and copy `channels.example.json` if you want your own channel registry. Nothing else is needed.
+
+## Standalone, or paired
+
+Discord Agent Desk runs alone. With a bot token and a private server it gives you department channels, project rooms, three lists and approval clearing, with no other service running. Each pairing below is optional and adds one thing:
+
+| Pair it with | What you gain |
+| --- | --- |
+| [Memory Hub](https://github.com/mohd-km/memory-hub) | Mirror task progress into project rooms and keep one shared memory across surfaces. |
+| [Input Engine](https://github.com/mohd-km/input-engine) | One shared brain behind `AGENT_RUNNER=input-engine`. Discord still owns routing and history. |
+| [Agent Engine](https://github.com/mohd-km/agent-engine) | A parallel runner for the `cli` engine. |
+| [Agent Intent Router](https://github.com/mohd-km/agent-intent-router) | Decide which department a message belongs to before it reaches the desk. |
+| [Health Companion](https://github.com/mohd-km/health-companion) | Feeds the `#health` room. Keep your health data inside that app. |
+| [Telegram Agent](https://github.com/mohd-km/telegram-agent) | An optional standalone alternative if you prefer Telegram to Discord. It does not need this repo, and this repo does not need it. |

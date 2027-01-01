@@ -6,6 +6,8 @@ const { buildGeometricAvatarDataUri } = require('./avatar.cjs');
 const { ProjectStore, ProjectRooms } = require('./projects.cjs');
 const { ThreadStore } = require('./store.cjs');
 const { runAgent } = require('./runner.cjs');
+const { TaskBoard } = require('./tasks-sync.cjs');
+const { createActionShortCircuit } = require('./io-gate.cjs');
 
 const ROOT = path.resolve(__dirname, '..');
 const DISCORD_API = 'https://discord.com/api/v10';
@@ -207,7 +209,8 @@ async function syncServer(rest, guildId, config) {
 }
 
 class DiscordAgentDesk {
-  constructor({ config, ownerId, store, rest, state }) {
+  constructor({ config, ownerId, store, rest, state, actions = null }) {
+    this.actions = actions;
     this.config = config;
     this.ownerId = String(ownerId || '');
     this.store = store;
@@ -258,6 +261,10 @@ class DiscordAgentDesk {
   }
 
   async handlePrompt(channelKey, prompt) {
+    if (this.actions) {
+      const short = await this.actions.resolve(prompt, { channel: channelKey });
+      if (short.handled) return { mode: 'action', results: [], reply: short.reply, tokens_used: 0 };
+    }
     const normalizedKey = String(channelKey || '').toLowerCase();
     const isFrontDoor = FRONT_DOOR_ALIASES.has(normalizedKey)
       || (this.config.commandRoom && (this.config.commandRoom.aliases || []).includes(normalizedKey));
@@ -384,7 +391,10 @@ async function startGateway() {
   const rest = new DiscordRestClient(token);
   const state = await syncServer(rest, guildId, config);
   const store = new ThreadStore(path.join(ROOT, 'data', 'threads'));
-  const desk = new DiscordAgentDesk({ config, ownerId, store, rest, state });
+  const dataDir = process.env.DISCORD_DATA_DIR || path.join(ROOT, 'data');
+  const actions = process.env.DISCORD_ZERO_TOKEN_ACTIONS === '0' ? null
+    : createActionShortCircuit({ board: new TaskBoard({ filePath: path.join(dataDir, 'task-board.json') }) });
+  const desk = new DiscordAgentDesk({ config, ownerId, store, rest, state, actions });
 
   const { rooms, store: projectStore } = projectRooms(config, state, rest, key => desk.getPrefs(key));
   const pendingMessages = new Set();
