@@ -59,7 +59,7 @@ const CHANNELS = [
     bridgeName: 'Health App', bridgeUrl: 'https://fitness.mohammed-km.in/',
     keywords: ['health', 'workout', 'diet', 'sleep', 'protein', 'run', 'gym'],
     seed: [
-      { author: 'Health Desk', bot: true, color: '#0f766e', abbr: 'HD', time: '18:30', text: 'Logged 5 km evening run and 110g protein target. Ready to adjust tomorrow\'s session if your legs feel heavy — one-way reminders stay in Health App push.' },
+      { author: 'Health Desk', bot: true, color: '#0f766e', abbr: 'HD', time: '18:30', text: 'Logged 5 km evening run and 110g protein target. Ready to adjust tomorrow\'s session if your legs feel heavy. One-way reminders stay in Health App push.' },
     ],
   },
   {
